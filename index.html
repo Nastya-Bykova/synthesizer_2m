@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synth</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <div class="top">
+    <div class="photo" id="photo">
+      <!-- ИЗМЕНЕНО: английские надписи и облачко #say удалены из HTML.
+           Картинка people.jpg — чистая, без текста; русские фразы создаются в JS -->
+    </div>
+
+    <div class="panel">
+      <div class="master">
+        <button class="step" id="dn" aria-label="volume down">&minus;</button>
+        <div class="fd hz" id="mf"><i class="th"></i></div>
+        <button class="step" id="up" aria-label="volume up">+</button>
+      </div>
+      <div class="channels">
+        <!-- верхний ряд — 3 резервных фейдера -->
+        <div class="row">
+          <div class="ch"><div class="fd vf spare"><i class="th"></i></div></div>
+          <div class="ch"><div class="fd vf spare"><i class="th"></i></div></div>
+          <div class="ch"><div class="fd vf spare"><i class="th"></i></div></div>
+        </div>
+        <!-- ИЗМЕНЕНО: полоса между рядами — единственная иконка книги ровно над 1-м ползунком нижнего ряда;
+             остальные иконки (женский/мужской профиль) удалены, колонки-пустышки держат сетку -->
+        <div class="row icons">
+          <div class="ch"><svg viewBox="0 0 48 48"><path d="M24 12c-5-4-12-4-18-2v26c6-2 13-2 18 2 5-4 12-4 18-2V10c-6-2-13-2-18 2zM24 12v26"/></svg></div>
+          <div class="ch"></div>
+          <div class="ch"></div>
+        </div>
+        <!-- нижний ряд — рабочие голоса (только ползунки) -->
+        <div class="row">
+          <div class="ch"><div class="fd vf" data-v="triangle"><i class="th"></i></div></div>
+          <div class="ch"><div class="fd vf" data-v="sine"><i class="th"></i></div></div>
+          <div class="ch"><div class="fd vf" data-v="square"><i class="th"></i></div></div>
+        </div>
+      </div>
+      <div class="footer"><!-- ИЗМЕНЕНО: надпись на русском; Escape по-прежнему сбрасывает все циклы -->
+      <button id="reset">Сброс</button></div>
+    </div>
+  </div>
+
+  <div class="keys" id="keys"></div>
+</div>
+
+<!-- ИЗМЕНЕНО: ПУТИ К ВАШИМ АУДИОФАЙЛАМ. Положите mp3 в папку sounds/ и при необходимости поправьте src.
+     loop1 → 2-й (средний) ползунок верхнего ряда, loop2 → 3-й (правый) ползунок верхнего ряда -->
+<audio id="loop1" src="sounds/131_fm_13_harm1_04__388_sp.mp3" loop preload="auto"></audio>
+<audio id="loop2" src="sounds/137_bpm_-_gm.mp3" loop preload="auto"></audio>
+<script src="js/script.js"></script>
+</body>
+</html>
